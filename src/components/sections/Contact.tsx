@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useMotion } from '../../context/MotionContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,16 +12,12 @@ export function Contact() {
   const bgRef = useRef<HTMLDivElement>(null)
   const emailRef = useRef<HTMLAnchorElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
-  const shouldAnimate = motionEnabled && !reduced
-
   useEffect(() => {
-    if (!shouldAnimate) return
+    if (reduced) return
 
     const ctx = gsap.context(() => {
-      // Parallax background
       if (bgRef.current) {
         gsap.to(bgRef.current, {
           yPercent: -18,
@@ -36,9 +31,8 @@ export function Contact() {
         })
       }
 
-      // Content fade up
-      if (contentRef.current) {
-        const children = contentRef.current.querySelectorAll<HTMLElement>('.contact-line')
+      const children = contentRef.current?.querySelectorAll<HTMLElement>('.contact-line')
+      if (children?.length) {
         gsap.from(children, {
           y: 30,
           opacity: 0,
@@ -54,7 +48,6 @@ export function Contact() {
       }
     }, sectionRef)
 
-    // Magnetic email — outside gsap.context since it's a persistent mousemove
     const emailEl = emailRef.current
     if (!emailEl) return () => ctx.revert()
 
@@ -80,11 +73,10 @@ export function Contact() {
       window.removeEventListener('mousemove', onMouseMove)
       if (emailEl) gsap.set(emailEl, { clearProps: 'x,y' })
     }
-  }, [shouldAnimate])
+  }, [reduced])
 
   return (
     <section ref={sectionRef} id="contact" className="relative py-32 px-8 overflow-hidden bg-midnight">
-      {/* Parallax BG */}
       <div
         ref={bgRef}
         className="absolute inset-0 -top-16 -bottom-16 opacity-[0.08] will-transform"
@@ -95,7 +87,6 @@ export function Contact() {
         }}
       />
 
-      {/* Content */}
       <div ref={contentRef} className="relative z-10 max-w-xl mx-auto text-center">
         <h2 className="contact-line font-serif text-4xl md:text-5xl text-bg font-light mb-4">
           Get In Touch
@@ -107,7 +98,7 @@ export function Contact() {
         <a
           ref={emailRef}
           href="mailto:tomomi.tanikawa@gmail.com"
-          className="contact-line block font-serif text-2xl md:text-3xl text-earth hover:text-bg transition-colors duration-400 will-transform mb-10"
+          className="contact-line block font-serif text-2xl md:text-3xl text-earth hover:text-bg transition-colors duration-300 will-transform mb-10"
           data-cursor="expand"
         >
           tomomi.tanikawa@gmail.com

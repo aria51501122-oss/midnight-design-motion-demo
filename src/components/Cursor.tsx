@@ -1,17 +1,15 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useMotion } from '../context/MotionContext'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 export function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
   useEffect(() => {
     const cursor = cursorRef.current
-    if (!cursor || !motionEnabled || reduced) return
+    if (!cursor || reduced) return
     if (!window.matchMedia('(pointer: fine)').matches) return
 
     gsap.set(cursor, { xPercent: -50, yPercent: -50, x: -100, y: -100 })
@@ -49,7 +47,7 @@ export function Cursor() {
       document.removeEventListener('mouseover', onOver)
       document.removeEventListener('mouseout', onOut)
     }
-  }, [motionEnabled, reduced])
+  }, [reduced])
 
   if (reduced) return null
 

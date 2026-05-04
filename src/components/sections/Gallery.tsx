@@ -4,7 +4,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion, AnimatePresence, LayoutGroup } from 'motion/react'
 import { morePatterns } from '../../data/patterns'
-import { useMotion } from '../../context/MotionContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,13 +12,10 @@ export function Gallery() {
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
-  const shouldAnimate = motionEnabled && !reduced
-
   useEffect(() => {
-    if (!shouldAnimate || !gridRef.current) return
+    if (reduced || !gridRef.current) return
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.gallery-card')
@@ -38,10 +34,9 @@ export function Gallery() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [shouldAnimate])
+  }, [reduced])
 
   const close = useCallback(() => setSelectedId(null), [])
-
   const selected = morePatterns.find(p => p.id === selectedId)
 
   const modal = selectedId && selected
@@ -60,7 +55,7 @@ export function Gallery() {
               layoutId={`card-${selectedId}`}
               className="bg-bg rounded overflow-hidden max-w-md w-full shadow-2xl pointer-events-auto"
             >
-              <div className="relative overflow-hidden">
+              <div className="overflow-hidden">
                 <motion.img
                   layoutId={`img-${selectedId}`}
                   src={selected.image}
@@ -117,7 +112,7 @@ export function Gallery() {
                 layoutId={`card-${pattern.id}`}
                 className="gallery-card cursor-pointer overflow-hidden rounded-sm bg-bg"
                 onClick={() => setSelectedId(pattern.id)}
-                whileHover={shouldAnimate ? {
+                whileHover={!reduced ? {
                   y: -8,
                   scale: 1.05,
                   boxShadow: '0 24px 48px rgba(15,15,26,0.14)',
@@ -131,7 +126,7 @@ export function Gallery() {
                     src={pattern.image}
                     alt={pattern.title}
                     className="w-full h-full object-cover"
-                    whileHover={shouldAnimate ? { scale: 1.1 } : {}}
+                    whileHover={!reduced ? { scale: 1.1 } : {}}
                     transition={{ duration: 0.4 }}
                   />
                 </div>

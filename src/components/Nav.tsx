@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useMotion } from '../context/MotionContext'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,18 +9,18 @@ const LOGO_ICON = 'https://midnightdesign.studio/wp-content/uploads/2023/01/crop
 
 export function Nav() {
   const navRef = useRef<HTMLElement>(null)
-  const { motionEnabled } = useMotion()
+  const reduced = useReducedMotion()
 
   useEffect(() => {
     const nav = navRef.current
     if (!nav) return
 
-    if (!motionEnabled) {
-      gsap.set(nav, { backgroundColor: 'rgba(28,28,46,0.92)', backdropFilter: 'blur(8px)' })
-      return () => { gsap.set(nav, { clearProps: 'all' }) }
+    if (reduced) {
+      gsap.set(nav, { backgroundColor: 'rgba(28,28,46,0.92)' })
+      return
     }
 
-    gsap.set(nav, { backgroundColor: 'transparent', backdropFilter: 'blur(0px)' })
+    gsap.set(nav, { backgroundColor: 'transparent' })
 
     const trigger = ScrollTrigger.create({
       start: 'top+=60 top',
@@ -42,19 +42,15 @@ export function Nav() {
       trigger.kill()
       gsap.set(nav, { clearProps: 'all' })
     }
-  }, [motionEnabled])
+  }, [reduced])
 
   return (
     <nav
       ref={navRef}
       className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4"
     >
-      <a href="#home" className="flex items-center gap-3 group">
-        <img
-          src={LOGO_ICON}
-          alt="MDS"
-          className="w-8 h-8 object-contain opacity-90"
-        />
+      <a href="#home" className="flex items-center gap-3">
+        <img src={LOGO_ICON} alt="MDS" className="w-8 h-8 object-contain opacity-90" />
         <span className="font-serif text-base text-bg hidden sm:block tracking-wide">
           Midnight Design Studio
         </span>

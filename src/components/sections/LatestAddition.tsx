@@ -3,20 +3,16 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion } from 'motion/react'
 import { latestAdditions } from '../../data/patterns'
-import { useMotion } from '../../context/MotionContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function LatestAddition() {
   const sectionRef = useRef<HTMLElement>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
-  const shouldAnimate = motionEnabled && !reduced
-
   useEffect(() => {
-    if (!shouldAnimate || !sectionRef.current) return
+    if (reduced || !sectionRef.current) return
 
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>('.lat-item')
@@ -54,7 +50,7 @@ export function LatestAddition() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [shouldAnimate])
+  }, [reduced])
 
   return (
     <section ref={sectionRef} id="latest" className="py-24 px-8 bg-bg">
@@ -74,11 +70,10 @@ export function LatestAddition() {
                 i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
               }`}
             >
-              {/* Main image */}
               <div className="flex-1 w-full">
                 <motion.div
                   className="overflow-hidden rounded-sm"
-                  whileHover={shouldAnimate ? { scale: 1.03, rotate: 0.5 } : {}}
+                  whileHover={!reduced ? { scale: 1.03, rotate: 0.5 } : {}}
                   transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
                 >
                   <img
@@ -86,12 +81,10 @@ export function LatestAddition() {
                     alt={pattern.title}
                     className="lat-main-img w-full aspect-square object-cover"
                     data-cursor="view"
-                    style={{ clipPath: shouldAnimate ? undefined : 'inset(0 0% 0 0)' }}
                   />
                 </motion.div>
               </div>
 
-              {/* Text + product images */}
               <div className="flex-1 space-y-6">
                 <div>
                   <p className="lat-line text-ink-soft text-[10px] tracking-[0.3em] uppercase mb-3">
@@ -111,7 +104,7 @@ export function LatestAddition() {
                       <motion.div
                         key={j}
                         className="overflow-hidden rounded-sm"
-                        whileHover={shouldAnimate ? { scale: 1.06 } : {}}
+                        whileHover={!reduced ? { scale: 1.06 } : {}}
                         transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
                       >
                         <img

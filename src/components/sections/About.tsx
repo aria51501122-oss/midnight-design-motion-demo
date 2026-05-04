@@ -1,29 +1,20 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useMotion } from '../../context/MotionContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const PROFILE = 'https://midnightdesign.studio/wp-content/uploads/2023/01/img_0894.jpg'
 
-const paragraphs = [
-  'Originally from Japan, Tomomi Tanikawa loves creating patterns using paper cutouts or her drawings of observation.',
-  'She has studied art history and worked in various arts roles before finding her niche in surface pattern design. She holds a Master\'s in Illustration from the School of Visual Arts and has resided in Brooklyn, New York for 20 years.',
-]
-
 export function About() {
   const sectionRef = useRef<HTMLElement>(null)
   const textRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLDivElement>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
-  const shouldAnimate = motionEnabled && !reduced
-
   useEffect(() => {
-    if (!shouldAnimate) return
+    if (reduced) return
 
     const ctx = gsap.context(() => {
       if (imgRef.current) {
@@ -58,7 +49,7 @@ export function About() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [shouldAnimate])
+  }, [reduced])
 
   return (
     <section ref={sectionRef} id="about" className="py-24 px-8 bg-bg">
@@ -68,7 +59,6 @@ export function About() {
         </h2>
 
         <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-center">
-          {/* Profile photo */}
           <div ref={imgRef} className="flex-shrink-0 will-transform">
             <img
               src={PROFILE}
@@ -78,22 +68,20 @@ export function About() {
             />
           </div>
 
-          {/* Bio */}
           <div ref={textRef} className="max-w-lg space-y-5">
-            {paragraphs.map((p, i) => (
-              <p key={i} className="bio-line font-sans text-ink-soft text-sm leading-relaxed will-opacity">
-                {p}
-              </p>
-            ))}
-
-            {/* Brand origin — "midnight" highlighted */}
-            <p className="bio-line font-sans text-ink-soft text-sm leading-relaxed will-opacity">
+            <p className="bio-line font-sans text-ink-soft text-sm leading-relaxed">
+              Originally from Japan, Tomomi Tanikawa loves creating patterns using paper cutouts or her drawings of observation.
+            </p>
+            <p className="bio-line font-sans text-ink-soft text-sm leading-relaxed">
+              She has studied art history and worked in various arts roles before finding her niche in surface pattern design. She holds a Master's in Illustration from the School of Visual Arts and has resided in Brooklyn, New York for 20 years.
+            </p>
+            <p className="bio-line font-sans text-ink-soft text-sm leading-relaxed">
               Her brand name{' '}
               <span
                 className="font-medium"
                 style={{
                   color: '#6B5B95',
-                  textShadow: shouldAnimate ? '0 0 14px rgba(107,91,149,0.45)' : 'none',
+                  textShadow: '0 0 14px rgba(107,91,149,0.45)',
                 }}
               >
                 Midnight Design Studio

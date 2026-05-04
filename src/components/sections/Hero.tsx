@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useMotion } from '../../context/MotionContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 const HERO_BG = 'https://midnightdesign.studio/wp-content/uploads/2022/12/senecio_herreianus_forspoonflower-1.jpg'
@@ -11,16 +10,12 @@ export function Hero() {
   const logoRef = useRef<HTMLImageElement>(null)
   const bylineRef = useRef<HTMLParagraphElement>(null)
   const arrowRef = useRef<HTMLDivElement>(null)
-  const { motionEnabled } = useMotion()
   const reduced = useReducedMotion()
 
-  const shouldAnimate = motionEnabled && !reduced
-
   useEffect(() => {
-    if (!shouldAnimate) return
+    if (reduced) return
 
     const ctx = gsap.context(() => {
-      // Ken Burns
       if (bgRef.current) {
         gsap.to(bgRef.current, {
           scale: 1.06,
@@ -31,7 +26,6 @@ export function Hero() {
         })
       }
 
-      // Logo entrance
       if (logoRef.current) {
         gsap.from(logoRef.current, {
           y: 40,
@@ -42,7 +36,6 @@ export function Hero() {
         })
       }
 
-      // Byline — split text character stagger
       const byline = bylineRef.current
       if (byline) {
         const text = byline.textContent || ''
@@ -61,7 +54,6 @@ export function Hero() {
         })
       }
 
-      // Scroll arrow
       if (arrowRef.current) {
         gsap.from(arrowRef.current, { opacity: 0, y: -10, duration: 0.8, delay: 2.2 })
         gsap.to(arrowRef.current, {
@@ -76,24 +68,15 @@ export function Hero() {
     })
 
     return () => ctx.revert()
-  }, [shouldAnimate])
+  }, [reduced])
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">
-      {/* Background */}
-      <div
-        ref={bgRef}
-        className="absolute inset-0 origin-center will-transform"
-      >
-        <img
-          src={HERO_BG}
-          alt=""
-          className="w-full h-full object-cover"
-        />
+      <div ref={bgRef} className="absolute inset-0 origin-center will-transform">
+        <img src={HERO_BG} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-midnight/50 via-midnight/20 to-midnight/60" />
       </div>
 
-      {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-8 text-center">
         <img
           ref={logoRef}
@@ -109,7 +92,6 @@ export function Hero() {
         </p>
       </div>
 
-      {/* Scroll indicator */}
       <div
         ref={arrowRef}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-bg/50 will-transform"
