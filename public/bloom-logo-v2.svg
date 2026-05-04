@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100">
+  <!-- Pattern 2: Spiral / Seed motif (minimal) -->
+
+  <!-- Icon: Fibonacci-inspired spiral with growing arcs -->
+  <g transform="translate(50, 50)" fill="none" stroke-linecap="round">
+    <!-- Outer arc (large, purple) -->
+    <path d="M -22,0 A 22,22 0 0 1 0,-22" stroke="#6B5B95" stroke-width="3.5"/>
+    <!-- Mid arc -->
+    <path d="M 0,-22 A 14,14 0 0 1 14,0" stroke="#6B5B95" stroke-width="3" opacity="0.75"/>
+    <!-- Inner arc -->
+    <path d="M 14,0 A 8,8 0 0 1 0,8" stroke="#C4A882" stroke-width="2.5" opacity="0.9"/>
+    <!-- Tiny arc (center seed) -->
+    <path d="M 0,8 A 4,4 0 0 1 -4,4" stroke="#C4A882" stroke-width="2" opacity="0.8"/>
+    <!-- Seed dot -->
+    <circle cx="-4" cy="4" r="2.5" fill="#1C1C2E" stroke="none"/>
+    <!-- Stem: upward growth line -->
+    <line x1="0" y1="22" x2="0" y2="10" stroke="#1C1C2E" stroke-width="1.5" opacity="0.3"/>
+    <!-- Two small leaf ticks -->
+    <line x1="0" y1="18" x2="-5" y2="13" stroke="#6B5B95" stroke-width="1.5" opacity="0.5"/>
+    <line x1="0" y1="14" x2="5" y2="9" stroke="#6B5B95" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- Divider line -->
+  <line x1="92" y1="28" x2="92" y2="72" stroke="#1C1C2E" stroke-width="1" opacity="0.2"/>
+
+  <!-- Text: Bloom Studio -->
+  <text x="106" y="52" font-family="'Inter', system-ui, sans-serif" font-weight="500" font-size="26" fill="#1C1C2E" letter-spacing="-0.3">Bloom Studio</text>
+
+  <!-- Text: Web Design × Motion -->
+  <text x="107" y="70" font-family="'Inter', system-ui, sans-serif" font-weight="400" font-size="12" fill="#6B7080" letter-spacing="0.5">Web Design × Motion</text>
+</svg>
