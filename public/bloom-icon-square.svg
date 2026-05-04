@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background: off-white (no transparency for Gmail) -->
+  <rect width="512" height="512" fill="#FAFAF7"/>
+
+  <!-- Petal motif centered, ~60% of icon (petal radius ~154px) -->
+  <g transform="translate(256, 256)">
+    <!-- Petal 1 (top) -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#6B5B95" opacity="0.9" transform="rotate(0)"/>
+    <!-- Petal 2 -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#6B5B95" opacity="0.75" transform="rotate(60)"/>
+    <!-- Petal 3 -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#6B5B95" opacity="0.6" transform="rotate(120)"/>
+    <!-- Petal 4 -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#C4A882" opacity="0.85" transform="rotate(180)"/>
+    <!-- Petal 5 -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#C4A882" opacity="0.7" transform="rotate(240)"/>
+    <!-- Petal 6 -->
+    <ellipse cx="0" cy="-84" rx="28" ry="56" fill="#C4A882" opacity="0.55" transform="rotate(300)"/>
+    <!-- Center dot -->
+    <circle cx="0" cy="0" r="20" fill="#1C1C2E"/>
+  </g>
+</svg>
